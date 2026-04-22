@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="index.js" defer></script>
+</head>
+<body>
+    <div class="app-container">
+       <div class="heading">
+        <h1>Todo List App</h1>
+        </div>
+        <div class="entry-fields">
+            <label for="new-task">New Task</label>
+            <input id="new-task" type="text" placeholder="Enter the new task">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" placeholder="Enter the description"></textarea>
+            <label for="steps">Steps</label>
+            <input type="text" id="steps" name="text" placeholder="Enter the steps">
+            <button id="stepadd">Add step</button>
+        </div>
+        <button id="addTaskId" class="button">Add Task</button>
+    </div>
+    <div id="toogle">
+        <button class="all">All</button>
+        <button class="active">Active</button>
+        <button class="completed">Completed</button>
+    </div>
+    <div class="events"></div>
+</body>
+</html>
