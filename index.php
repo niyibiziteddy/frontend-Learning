@@ -91,15 +91,28 @@ button.stepadd{
        <div class="heading">
         <h1>Todo List App</h1>
         </div>
-<!-- php input in database -->
-<?php
+
+        <form action="index.php" method="post">
+            <div class="entry-fields">
+                <label for="new-task">New Task</label>
+                <input id="new-task" type="text" name="new_task" placeholder="Enter the new task"  required>
+                <label for="description">Description</label>
+                <textarea id="description" name="description" placeholder="Enter the description" required></textarea>
+                <label for="steps">Steps</label>
+                <input type="text" id="steps" name="steps" placeholder="Enter the steps">
+                <button onclick="saveTasks()" type="button" id="stepadd" name="add_step">Add step</button>
+            </div>
+            <button type="submit" id="addTaskId" class="button" name="add_task">Add Task</button>
+        </form>
+    </div>
+    <?php
+
 
 
 $steps = [];
 
 if(isset($_POST['add_step'])){
-    array_push($steps, $_POST["add_step"]);
-    echo "the step is added";
+    echo ("Button clicked in php");
 }
 
 
@@ -128,22 +141,6 @@ if(isset($_POST['add_task'])){
 
 ?>
 
-
-
-
-        <form action="index.php" method="post">
-            <div class="entry-fields">
-                <label for="new-task">New Task</label>
-                <input id="new-task" type="text" name="new_task" placeholder="Enter the new task"  required>
-                <label for="description">Description</label>
-                <textarea id="description" name="description" placeholder="Enter the description" required></textarea>
-                <label for="steps">Steps</label>
-                <input type="text" id="steps" name="steps" placeholder="Enter the steps">
-                <button onclick="saveTasks()" type="button" id="stepadd" name="add_step">Add step</button>
-            </div>
-            <button type="submit" id="addTaskId" class="button" name="add_task">Add Task</button>
-        </form>
-    </div>
         
     <div id="toogle">
         <button class="all">All</button>
@@ -155,14 +152,15 @@ if(isset($_POST['add_task'])){
   <script>
     async function saveTasks() {
         const task = document.getElementById('stepadd');
+        const params = new URLSearchParams({'add_task': task.value});
         const response = await fetch('index.php', {
             method: 'POST',
-            headers: {'content-Type': 'application/x-www-form-urlencoded'},
-            body: 'add_step=' + task.value
+            body: params
         })
         
         const result = await response.text();
-        alert(result);
+        console.log(result)
+        
     }
 </script>
 </html>
