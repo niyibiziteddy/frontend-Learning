@@ -85,7 +85,6 @@ button.stepadd{
 }
      </style>
         <link rel="stylesheet" href="styles.css">
-    <script src="index.js" defer></script>
 </head>
 <body>
     <div class="app-container">
@@ -95,15 +94,34 @@ button.stepadd{
 <!-- php input in database -->
 <?php
 
+
+$steps = [];
+
+if(isset($_POST['add_step'])){
+    array_push($steps, $_POST["add_step"]);
+    echo "the step is added";
+}
+
+
 if(isset($_POST['add_task'])){
     $new_task = $_POST['new_task'];
     $description = $_POST['description'];
-    $steps = array($_POST['steps']);
+    
     $sql = $conn->prepare("INSERT INTO tasks(title, description) VALUES(?,?)"); 
                        
     $sql->bind_param('ss',$_POST['new_task'], $_POST['description']);
     $sql -> execute();
+    $taskid = "SELECT id FROM tasks WHERE title = $new_task";
 
+    if(count($steps) > 0){
+         foreach($steps as $step){
+        $sql_steps = "INSERT INTO steps(task_id, steps) VALUES(taskid, step)";
+        mysqli_query($conn, $sql_steps);
+    }
+    
+    }
+   
+    $steps = [];
 
 }
 
@@ -121,7 +139,7 @@ if(isset($_POST['add_task'])){
                 <textarea id="description" name="description" placeholder="Enter the description" required></textarea>
                 <label for="steps">Steps</label>
                 <input type="text" id="steps" name="steps" placeholder="Enter the steps">
-                <button type="button" id="stepadd" name="add_step">Add step</button>
+                <button onclick="saveTasks()" type="button" id="stepadd" name="add_step">Add step</button>
             </div>
             <button type="submit" id="addTaskId" class="button" name="add_task">Add Task</button>
         </form>
@@ -134,4 +152,18 @@ if(isset($_POST['add_task'])){
     </div>
     <div class="events"></div>
 </body>
+  <script>
+    async function saveTasks() {
+        const task = document.getElementById('stepadd');
+        const response = await fetch('index.php', {
+            method: 'POST',
+            headers: {'content-Type': 'application/x-www-form-urlencoded'},
+            body: 'add_step=' + task.value
+        })
+        
+        const result = await response.text();
+        alert(result);
+    }
+</script>
 </html>
+
