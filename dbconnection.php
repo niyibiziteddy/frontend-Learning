@@ -5,7 +5,7 @@ $dbuser = "root";
 $dbpass = "";
 $dbname = "taskmanager";
 
-$conn = "";
+$conn = null;
 
 $conn = mysqli_connect($dbserver, $dbuser, $dbpass, $dbname);
 if (!$conn){

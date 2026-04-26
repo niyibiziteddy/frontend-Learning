@@ -1,6 +1,3 @@
-<?php
-require_once 'dbconnection.php';
-?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -83,8 +80,7 @@ button{
 button.stepadd{
     width: 100px;
 }
-     </style>
-        <link rel="stylesheet" href="styles.css">
+    </style>
 </head>
 <body>
     <div class="app-container">
@@ -92,7 +88,6 @@ button.stepadd{
         <h1>Todo List App</h1>
         </div>
 
-        <form action="index.php" method="post">
             <div class="entry-fields">
                 <label for="new-task">New Task</label>
                 <input id="new-task" type="text" name="new_task" placeholder="Enter the new task"  required>
@@ -100,46 +95,11 @@ button.stepadd{
                 <textarea id="description" name="description" placeholder="Enter the description" required></textarea>
                 <label for="steps">Steps</label>
                 <input type="text" id="steps" name="steps" placeholder="Enter the steps">
-                <button onclick="saveTasks()" type="button" id="stepadd" name="add_step">Add step</button>
+                <button type="button" id="stepadd" name="add_step">Add step</button>
             </div>
-            <button type="submit" id="addTaskId" class="button" name="add_task">Add Task</button>
-        </form>
+                <button type="submit" id="addTaskId" class="button" name="add_task">Add Task </button>
+
     </div>
-    <?php
-
-
-
-$steps = [];
-
-if(isset($_POST['add_step'])){
-    echo ("Button clicked in php");
-}
-
-
-if(isset($_POST['add_task'])){
-    $new_task = $_POST['new_task'];
-    $description = $_POST['description'];
-    
-    $sql = $conn->prepare("INSERT INTO tasks(title, description) VALUES(?,?)"); 
-                       
-    $sql->bind_param('ss',$_POST['new_task'], $_POST['description']);
-    $sql -> execute();
-    $taskid = "SELECT id FROM tasks WHERE title = $new_task";
-
-    if(count($steps) > 0){
-         foreach($steps as $step){
-        $sql_steps = "INSERT INTO steps(task_id, steps) VALUES(taskid, step)";
-        mysqli_query($conn, $sql_steps);
-    }
-    
-    }
-   
-    $steps = [];
-
-}
-
-
-?>
 
         
     <div id="toogle">
@@ -147,21 +107,62 @@ if(isset($_POST['add_task'])){
         <button class="active">Active</button>
         <button class="completed">Completed</button>
     </div>
-    <div class="events"></div>
+    <div class="events">
+        
+    </div>
 </body>
+
+<!-- jS code is running below -->
+
   <script>
-    async function saveTasks() {
-        const task = document.getElementById('stepadd');
-        const params = new URLSearchParams({'add_task': task.value});
-        const response = await fetch('index.php', {
-            method: 'POST',
-            body: params
-        })
+    const addStepBtn = document.getElementById('stepadd');
+    const stepsInput = document.getElementById('steps');
+    const addTask = document.getElementById('addTaskId');
+
+    let step= []
+
+    function getTasks(){
+        if ( stepsInput.value !== '' ){
+            step.push (stepsInput.value);
+            stepsInput.value = "";
+            console.log(step);
+        }
         
-        const result = await response.text();
-        console.log(result)
-        
+        return step;
     }
+
+    async function saveTasks() {
+
+        const title = document.getElementById('new-task').value;
+        const description = document.getElementById('description').value;
+        taskInfo = {
+            'action': 'getSteps',
+            'title':title,
+            'description': description,
+            'userSteps': getTasks()
+        }
+
+        const dataToSend = {
+            method: 'post',
+            headers: { 
+                'content-type': 'application/json'
+            },
+
+            body: JSON.stringify(taskInfo)
+        };
+
+        const response =await fetch('logics.php', dataToSend);
+        console.log(response);
+        const result = await response.text();
+        console.log(result);
+         
+    }
+
+
+    addTask.addEventListener('click', saveTasks);
+
+    addStepBtn.addEventListener('click', getTasks);
+
 </script>
 </html>
 
