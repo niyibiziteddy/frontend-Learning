@@ -30,12 +30,12 @@
     gap: 15px;
 }
 
-label{
+/* label{
     display: flex;
     justify-items: flex-start;
     color: rgb(16, 16, 139);
     align-items: flex-start;
-}
+} */
 .heading{
     display: flex;
     gap: 20px;
